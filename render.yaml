@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mrg-approval-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESS_SECRET
+        generateValue: true
+      - key: REGISTRATION_CODE
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: http://localhost:3000
