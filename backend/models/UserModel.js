@@ -4,6 +4,7 @@ import db from "../config/Database.js";
 const {DataTypes} = Sequelize;
 
 const Users = db.define('users',{
+    activeLogin: DataTypes.UUID,
     uuid:{
         type: DataTypes.STRING,
         defaultValue: DataTypes.UUIDV4,

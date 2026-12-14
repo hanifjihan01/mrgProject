@@ -1,0 +1,11 @@
+/.tools/codegraph-1.6.7/
+/.codegraph/
+/.codex/config.toml
+
+/backend/.env.local
+/backend/node_modules/
+/.tools/npm/
+/.tools/pg-test/
+/.tools/backend*.log
+/MRG-Pengajuan.zip
+/.tools/package-check-*/

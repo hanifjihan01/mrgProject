@@ -5,6 +5,14 @@ import Users from "./UserModel.js";
 const {DataTypes} = Sequelize;
 
 const Products = db.define('product',{
+    status: {type: DataTypes.STRING, defaultValue: "pending_manager"},
+    managerId: DataTypes.INTEGER,
+    financeId: DataTypes.INTEGER,
+    reason: DataTypes.TEXT,
+    managerAt: DataTypes.DATE,
+    financeAt: DataTypes.DATE,
+    proof: DataTypes.BLOB,
+    proofType: DataTypes.STRING,
     uuid:{
         type: DataTypes.STRING,
         defaultValue: DataTypes.UUIDV4,
@@ -43,5 +51,7 @@ const Products = db.define('product',{
 
  Users.hasMany(Products);
  Products.belongsTo(Users, {foreignKey: 'userId'});
+ Products.belongsTo(Users, {as: 'manager', foreignKey: 'managerId'});
+ Products.belongsTo(Users, {as: 'finance', foreignKey: 'financeId'});
 
 export default Products;
